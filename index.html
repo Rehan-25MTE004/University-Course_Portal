@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>University Course Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--mute:#667085;--line:#dfe3ea;--brand:#12315f;--accent:#c98a00;--ok:#18794e;--bad:#b42318;--warn:#a15c00;--soft:#eef2f8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10151f;--card:#18202e;--ink:#e6eaf2;--mute:#9aa4b8;--line:#2a3447;--brand:#8fb0ee;--accent:#e6a817;--ok:#4cc38a;--bad:#ff7b72;--warn:#f2b81c;--soft:#212c40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Poppins,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3{margin:0;font-weight:600}
+h2{font-size:21px}h3{font-size:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:#12315f;color:#fff;border-bottom:3px solid var(--accent)}
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
+.logo b{display:block;font-size:15px;line-height:1.2}.logo small{opacity:.75;font-size:11px}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav button{font:inherit;background:none;border:0;color:#fff;opacity:.8;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent}
+nav button:hover,nav button.on{opacity:1;border-bottom-color:var(--accent)}
+nav span{font-size:12px;opacity:.75;margin-right:8px}
+main{padding:24px 16px 48px;min-height:68vh}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.grid{display:grid;gap:12px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:14px 0 24px}
+.stats b{font-size:24px;font-weight:600;color:var(--brand);display:block;line-height:1.2}
+.stats span{color:var(--mute);font-size:12px}
+.cgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.code{color:var(--brand);font-weight:600;font-size:12px}
+.meta{color:var(--mute);font-size:12.5px;margin:4px 0 8px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 8px;font-size:11.5px;margin:0 4px 4px 0;color:var(--mute)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.bad{color:var(--bad);border-color:var(--bad)}.tag.warn{color:var(--warn);border-color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.b,.row button{font:inherit;font-size:13px;cursor:pointer;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:5px;padding:6px 14px}
+button.o{background:transparent;color:var(--brand)}
+button.d{background:transparent;color:var(--bad);border-color:var(--bad)}
+@media (prefers-color-scheme:dark){button.b,.row button{color:#10151f}button.o,button.d{color:inherit}button.o{color:var(--brand)}button.d{color:var(--bad)}}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);width:100%}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:10px}
+label input,label select{margin-top:3px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.bar input{flex:1;min-width:180px;width:auto}.bar select{width:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{border:1px solid var(--line);padding:7px;text-align:center;font-size:12.5px}
+th{background:var(--soft)}
+td.c{background:var(--brand);color:#fff}td.t{color:var(--mute);width:78px}
+@media (prefers-color-scheme:dark){td.c{color:#10151f}}
+.auth{max-width:400px;margin:5vh auto}
+.auth p{margin:4px 0 16px;color:var(--mute)}
+.auth .sw{margin-top:14px;font-size:13px;color:var(--mute)}
+.auth .sw a{color:var(--brand);cursor:pointer;font-weight:500}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 10px}
+.team{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.team .card{text-align:center;font-weight:500;padding:12px}
+footer{border-top:1px solid var(--line);padding:16px;text-align:center;color:var(--mute);font-size:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;font-size:13px}
+#toast.show{opacity:1}
+
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#" aria-label="University Course Portal">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="8" fill="#fff"/>
+      <path d="M6 11c5-2 9-1.5 14 1.5v19c-5-3-9-3.500-14-1.500z" fill="none" stroke="#12315f" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M34 11c-5-2-9-1.500-14 1.500v19c5-3 9-3.500 14-1.500z" fill="none" stroke="#12315f" stroke-width="2" stroke-linejoin="round"/>
+      <g fill="#c98a00"><rect x="23" y="16" width="3" height="3" rx=".6"/><rect x="28" y="16" width="3" height="3" rx=".6"/><rect x="23" y="21" width="3" height="3" rx=".6"/><rect x="28" y="21" width="3" height="3" rx=".6"/></g>
+    </svg>
+    <span><b>University Course Portal</b><small>Registration and timetable</small></span>
+  </a>
+  <nav id="nav"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">Made by 25MTE004, 25MTE006, 25MTE013, 25MTE020, 25MTE034, 25MTE105<br>Class of 25 Mechatronics, MUET Jamshoro</div></footer>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+const KEY="ucp_db_v2",DAYS=["Mon","Tue","Wed","Thu","Fri"],DONE=["MATH-101","CS-101","PHY-101"],MAXCR=18,IDLE=15*60*1000;
+const ADMIN_HASH="c27449c012dae366eea0596fd8c18653d7eea8a547dfe1f87f6fff0cb08af7e3";
+const SEED=[
+{code:"CS-102",name:"Object Oriented Programming",cr:3,days:["Mon","Wed"],s:9,e:10.5,seats:30,filled:27,pre:"CS-101",ins:"Dr. Ayesha Memon",room:"CS Lab 2"},
+{code:"CS-201",name:"Data Structures",cr:3,days:["Tue","Thu"],s:9,e:10.5,seats:30,filled:30,pre:"CS-102",ins:"Dr. Imran Shaikh",room:"B-204"},
+{code:"MT-201",name:"Mechatronic Systems",cr:3,days:["Mon","Wed"],s:10.5,e:12,seats:35,filled:20,pre:"PHY-101",ins:"Prof. Zahid Ali",room:"MT Block 1"},
+{code:"MT-210",name:"Sensors and Actuators",cr:3,days:["Tue","Thu"],s:11,e:12.5,seats:35,filled:18,pre:"PHY-101",ins:"Dr. Sana Khoso",room:"MT Lab"},
+{code:"EE-203",name:"Circuit Analysis",cr:4,days:["Mon","Wed","Fri"],s:12,e:13,seats:40,filled:33,pre:"PHY-101",ins:"Engr. Kamran Rind",room:"EE-105"},
+{code:"MATH-201",name:"Differential Equations",cr:3,days:["Tue","Thu"],s:8,e:9,seats:50,filled:41,pre:"MATH-101",ins:"Dr. Nadeem Abro",room:"A-101"},
+{code:"ME-205",name:"Engineering Mechanics",cr:3,days:["Wed","Fri"],s:9,e:10.5,seats:40,filled:25,pre:"PHY-101",ins:"Dr. Faisal Jatoi",room:"ME-302"},
+{code:"HU-101",name:"Communication Skills",cr:2,days:["Fri"],s:14,e:16,seats:60,filled:38,pre:"",ins:"Ms. Mehwish Soomro",room:"HU-12"},
+{code:"CS-210",name:"Digital Logic Design",cr:3,days:["Mon","Wed"],s:13,e:14.5,seats:35,filled:22,pre:"CS-101",ins:"Dr. Rizwan Chandio",room:"CS-110"},
+{code:"MT-305",name:"Control Systems",cr:3,days:["Tue","Thu"],s:14,e:15.5,seats:30,filled:12,pre:"MATH-201",ins:"Prof. Zahid Ali",room:"MT Block 2"}];
+
+// OOP pillar: ENCAPSULATION.
+// A Course keeps its data in private fields (#). The rest of the program can only
+// read them through getters and use them through methods, so bad data cannot be
+// pushed in from outside and the clash rule lives inside the class that owns it.
+class Course{
+#code;#name;#cr;#days;#s;#e;#seats;#filled;#pre;#ins;#room;
+constructor(o){
+if(!o||!o.code||!o.name)throw new Error("Course code and name are needed.");
+this.#code=String(o.code).toUpperCase();this.#name=String(o.name);
+this.#cr=Math.min(4,Math.max(1,+o.cr||3));
+this.#days=[...o.days];this.#s=+o.s;this.#e=+o.e;
+if(!(this.#e>this.#s))throw new Error("A course must end after it starts.");
+this.#seats=Math.max(1,+o.seats||30);
+this.#filled=Math.min(this.#seats,Math.max(0,+o.filled||0));
+this.#pre=o.pre||"";this.#ins=o.ins||"TBA";this.#room=o.room||"TBA"}
+get code(){return this.#code}get name(){return this.#name}get cr(){return this.#cr}
+get days(){return[...this.#days]}get s(){return this.#s}get e(){return this.#e}
+get seats(){return this.#seats}get filled(){return this.#filled}
+get pre(){return this.#pre}get ins(){return this.#ins}get room(){return this.#room}
+clashesWith(o){return this.#days.some(d=>o.days.includes(d))&&this.#s<o.e&&o.s<this.#e}
+toJSON(){return{code:this.#code,name:this.#name,cr:this.#cr,days:[...this.#days],s:this.#s,e:this.#e,seats:this.#seats,filled:this.#filled,pre:this.#pre,ins:this.#ins,room:this.#room}}
+}
+const toCourses=a=>a.map(o=>new Course(o));
+
+const $=s=>document.querySelector(s),v=i=>$("#"+i).value.trim();
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let DB=load(),UI={tab:"dash",q:"",sort:"code",dir:1,mode:"login"},CUR=(sess()||{}).id||null,fails={n:0,until:0};
+
+function fresh(){return{courses:toCourses(SEED),wait:{"CS-201":["24CS011","24CS019"]},users:{ADMIN:{name:"Administrator",role:"admin",salt:"ucp-admin-salt",hash:ADMIN_HASH,reg:[],undo:[]}}}}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.users&&Array.isArray(r.courses)){r.courses=toCourses(r.courses);return r}}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast("Could not save, browser storage is blocked.")}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+function sess(){try{const s=JSON.parse(sessionStorage.getItem("ucp_s"));if(s&&DB.users[s.id]&&Date.now()-s.t<IDLE)return s}catch(e){}return null}
+function touch(){if(CUR)try{sessionStorage.setItem("ucp_s",JSON.stringify({id:CUR,t:Date.now()}))}catch(e){}}
+["click","keydown"].forEach(e=>document.addEventListener(e,touch));
+setInterval(()=>{if(CUR&&!sess()){CUR=null;toast("Signed out after 15 minutes of inactivity.");render()}},30000);
+
+const rnd=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hash(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode(salt),iterations:100000},k,256);
+return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+
+const U=()=>DB.users[CUR],C=c=>DB.courses.find(x=>x.code===c);
+const taken=c=>c.filled+Object.values(DB.users).filter(u=>u.reg.includes(c.code)).length;
+const left=c=>c.seats-taken(c);
+const fmt=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);return(H>12?H-12:H)+":"+String(m).padStart(2,"0")+(H>=12?" PM":" AM")};
+const credits=()=>U().reg.reduce((n,c)=>n+C(c).cr,0);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2800)}
+
+// bubble sort and linear search, written by hand
+function bubbleSort(a,key,dir){const r=a.slice();for(let i=0;i<r.length-1;i++)for(let j=0;j<r.length-i-1;j++){const x=r[j][key],y=r[j+1][key];if((x>y?1:x<y?-1:0)*dir>0){const t=r[j];r[j]=r[j+1];r[j+1]=t}}return r}
+function linSearch(a,q){q=q.toLowerCase();const r=[];for(const c of a)if(c.code.toLowerCase().includes(q)||c.name.toLowerCase().includes(q))r.push(c);return r}
+
+function register(code){const u=U(),c=C(code);
+if(u.reg.includes(code))return toast("You are already registered in this course.");
+if(c.pre&&!DONE.includes(c.pre))return toast("You need "+c.pre+" first.");
+for(const o of u.reg)if(c.clashesWith(C(o)))return toast("This clashes with "+o+".");
+if(credits()+c.cr>MAXCR)return toast("That would go over "+MAXCR+" credit hours.");
+if(left(c)<=0){const q=DB.wait[code]=DB.wait[code]||[];if(q.includes(CUR))return toast("You are already on the waiting list.");q.push(CUR);u.undo.push({t:"wait",code});toast("Course is full. You are number "+q.length+" on the waiting list.");return commit()}
+u.reg.push(code);u.undo.push({t:"reg",code});toast("Registered in "+code+".");commit()}
+function promote(code){const q=DB.wait[code]||[];while(q.length&&left(C(code))>0){const w=DB.users[q.shift()];if(w)w.reg.push(code)}}
+function drop(code){const u=U();u.reg=u.reg.filter(x=>x!==code);u.undo.push({t:"drop",code});promote(code);toast("Dropped "+code+".");commit()}
+function undo(){const u=U(),a=u.undo.pop();if(!a)return toast("Nothing to undo.");
+if(a.t==="reg")u.reg=u.reg.filter(x=>x!==a.code);else if(a.t==="drop"){if(left(C(a.code))>0)u.reg.push(a.code);else toast("Seat was taken meanwhile.")}else DB.wait[a.code]=(DB.wait[a.code]||[]).filter(x=>x!==CUR);
+commit()}
+function commit(){save();render()}
+
+function tags(c){const l=left(c),w=DB.wait[c.code]||[],u=U();let h=`<span class="tag ${l>5?"ok":l>0?"warn":"bad"}">${l>0?l+" seats left":"Full"}</span>`;
+if(c.pre)h+=`<span class="tag ${DONE.includes(c.pre)?"ok":"bad"}">Needs ${esc(c.pre)}</span>`;
+if(u.reg.includes(c.code))h+='<span class="tag ok">Registered</span>';
+if(w.includes(CUR))h+=`<span class="tag warn">Waiting list #${w.indexOf(CUR)+1}</span>`;return h}
+function card(c,admin){const u=U(),reg=u.reg.includes(c.code),w=(DB.wait[c.code]||[]).includes(CUR);
+return `<div class="card"><div class="code">${esc(c.code)} · ${c.cr} credit hrs</div><h3>${esc(c.name)}</h3>
+<div class="meta">${esc(c.ins)} · ${esc(c.room)}<br>${c.days.join(", ")} · ${fmt(c.s)} to ${fmt(c.e)}</div><div>${tags(c)}</div>
+<div class="row">${admin?`<button class="d" data-a="del" data-c="${esc(c.code)}">Remove</button>`:reg?`<button class="d" data-a="drop" data-c="${esc(c.code)}">Drop</button>`:
+w?`<button class="o" data-a="lw" data-c="${esc(c.code)}">Leave waiting list</button>`:`<button data-a="reg" data-c="${esc(c.code)}">${left(c)>0?"Register":"Join waiting list"}</button>`}</div></div>`}
+
+function view(){const u=U();
+if(UI.tab==="dash"){const mine=u.reg.map(C);return `<h2>Hello, ${esc(u.name)}</h2><p class="meta">ID: ${esc(CUR)}</p>
+<div class="grid stats"><div class="card"><b>${mine.length}</b><span>Courses registered</span></div><div class="card"><b>${credits()} / ${MAXCR}</b><span>Credit hours used</span></div><div class="card"><b>${DB.courses.length}</b><span>Courses offered</span></div></div>
+<h3 style="margin-bottom:10px">Your courses</h3>${mine.length?`<div class="grid cgrid">${mine.map(c=>card(c)).join("")}</div>`:'<div class="card">Nothing registered yet. Go to Courses to add some.</div>'}`}
+if(UI.tab==="courses"){let l=UI.q?linSearch(DB.courses,UI.q):DB.courses;l=bubbleSort(l,UI.sort,UI.dir);
+return `<h2>Courses</h2><div class="bar"><input id="q" placeholder="Search by code or name" value="${esc(UI.q)}"><select id="sort"><option value="code">Code</option><option value="name">Name</option><option value="cr">Credit hours</option><option value="s">Start time</option></select>
+<button class="b o" data-a="dir">${UI.dir>0?"A to Z":"Z to A"}</button><button class="b o" data-a="undo">Undo last</button></div>
+<div class="grid cgrid">${l.map(c=>card(c)).join("")||'<div class="card">No course found.</div>'}</div>`}
+if(UI.tab==="tt"){let r="";for(let h=8;h<17;h++)r+=`<tr><td class="t">${fmt(h)}</td>`+DAYS.map(d=>{const c=u.reg.map(C).find(x=>x.days.includes(d)&&x.s<=h&&h<x.e);return c?`<td class="c">${esc(c.code)}<br><small>${esc(c.room)}</small></td>`:"<td></td>"}).join("")+"</tr>";
+return `<h2>Timetable</h2><p class="meta">Your registered classes for the week.</p><div class="card scroll"><table><tr><th>Time</th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr>${r}</table></div>`}
+if(UI.tab==="admin"&&u.role==="admin")return `<h2>Admin</h2><div class="card" style="margin:14px 0"><h3 style="margin-bottom:10px">Add a course</h3><div class="f2">
+<label>Code<input id="n_code" maxlength="10"></label><label>Name<input id="n_name" maxlength="60"></label><label>Credit hours<input id="n_cr" type="number" min="1" max="4" value="3"></label>
+<label>Days<select id="n_days"><option>Mon,Wed</option><option>Tue,Thu</option><option>Mon,Wed,Fri</option><option>Fri</option></select></label>
+<label>Start (24h)<input id="n_s" type="number" min="8" max="16" step="0.5" value="8"></label><label>Hours<input id="n_d" type="number" min="1" max="3" step="0.5" value="1.5"></label>
+<label>Seats<input id="n_seats" type="number" min="1" value="30"></label><label>Prerequisite<input id="n_pre"></label><label>Instructor<input id="n_ins"></label><label>Room<input id="n_room"></label></div>
+<div class="row"><button data-a="add">Add course</button><button class="o" data-a="export">Download backup</button><button class="o" data-a="import">Restore backup</button></div>
+<input type="file" id="imp" accept=".json" hidden></div><div class="grid cgrid">${DB.courses.map(c=>card(c,true)).join("")}</div>`;
+return `<h2>About</h2><div class="card" style="margin:14px 0"><p>This portal lets students register for courses and see their weekly timetable. Before a registration is accepted the system checks prerequisites, free seats, the credit limit and time clashes.</p>
+<p class="meta" style="margin-bottom:0">Built for the DSOOP semester project: University Course Registration and Scheduling System.</p></div>
+<h3 style="margin:18px 0 10px">Made by</h3><div class="grid team">${["25MTE004","25MTE006","25MTE013","25MTE020","25MTE034","25MTE105"].map(r=>`<div class="card">${r}</div>`).join("")}</div>
+<p class="meta" style="margin-top:14px">Class of 25 Mechatronics, MUET Jamshoro</p>`}
+
+function authView(){const s=UI.mode==="signup";
+return `<div class="card auth"><h2>${s?"Create your account":"Sign in"}</h2><p>${s?"Register once with your ID, then sign in.":"Use the ID and password you registered with."}</p>
+${s?`<label>Full name<input id="s_name" maxlength="50" autocomplete="name"></label><label>Student ID<input id="s_id" placeholder="25MTE004" maxlength="12"></label>
+<label>Password<input id="s_pw" type="password" autocomplete="new-password"></label><label>Confirm password<input id="s_pw2" type="password" autocomplete="new-password"></label>
+<button class="b" style="width:100%" data-a="signup">Register</button><div class="sw">Already registered? <a data-a="mode">Sign in</a></div>`
+:`<label>ID<input id="l_id" maxlength="12" autocomplete="username"></label><label>Password<input id="l_pw" type="password" autocomplete="current-password"></label>
+<button class="b" style="width:100%" data-a="login">Sign in</button><div class="sw">New here? <a data-a="mode">Create an account</a></div>`}</div>`}
+
+function render(){const app=$("#app"),nav=$("#nav");
+if(!CUR||!DB.users[CUR]){CUR=null;nav.innerHTML="";app.innerHTML=authView();return}
+const t=[["dash","Dashboard"],["courses","Courses"],["tt","Timetable"]];if(U().role==="admin")t.push(["admin","Admin"]);t.push(["about","About"]);
+nav.innerHTML=t.map(x=>`<button class="${UI.tab===x[0]?"on":""}" data-t="${x[0]}">${x[1]}</button>`).join("")+`<button data-a="out">Sign out</button>`;
+app.innerHTML=view();const so=$("#sort");if(so)so.value=UI.sort}
+
+async function signup(){const name=v("s_name"),id=v("s_id").toUpperCase(),pw=$("#s_pw").value;
+if(!name||!/^\d{2}[A-Z]{2,4}\d{2,3}$/.test(id))return toast("Enter your name and a valid ID, like 25MTE004.");
+if(DB.users[id])return toast("This ID is already registered. Please sign in.");
+if(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))return toast("Password needs 8 or more characters with letters and numbers.");
+if(pw!==$("#s_pw2").value)return toast("The two passwords do not match.");
+if(!window.crypto||!crypto.subtle)return toast("Open this site over https or localhost so passwords can be protected.");
+const salt=rnd();DB.users[id]={name:name,role:"student",salt:salt,hash:await hash(pw,salt),reg:[],undo:[]};save();UI.mode="login";render();toast("Account created. Please sign in.")}
+async function login(){if(Date.now()<fails.until)return toast("Too many attempts. Wait "+Math.ceil((fails.until-Date.now())/1000)+" seconds.");
+const id=v("l_id").toUpperCase(),u=DB.users[id];
+if(!u){UI.mode="signup";render();return toast("This ID is not registered yet. Create an account first.")}
+if(!window.crypto||!crypto.subtle)return toast("Open this site over https or localhost to sign in.");
+if(await hash($("#l_pw").value,u.salt)!==u.hash){if(++fails.n>=5){fails={n:0,until:Date.now()+60000};return toast("Too many wrong passwords. Locked for 1 minute.")}return toast("Wrong password.")}
+fails={n:0,until:0};CUR=id;UI.tab="dash";touch();render()}
+
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a],[data-t]");if(!el)return;
+if(el.dataset.t){UI.tab=el.dataset.t;return render()}
+const a=el.dataset.a,c=el.dataset.c;
+if(a==="mode"){UI.mode=UI.mode==="login"?"signup":"login";return render()}
+if(a==="signup")return signup();if(a==="login")return login();
+if(a==="out"){CUR=null;try{sessionStorage.removeItem("ucp_s")}catch(x){}return render()}
+if(!CUR)return;
+if(a==="reg")return register(c);if(a==="drop")return drop(c);if(a==="undo")return undo();
+if(a==="dir"){UI.dir*=-1;return render()}
+if(a==="lw"){DB.wait[c]=(DB.wait[c]||[]).filter(x=>x!==CUR);return commit()}
+if(U().role!=="admin")return;
+if(a==="del"){if(!confirm("Remove "+c+"?"))return;DB.courses=DB.courses.filter(x=>x.code!==c);Object.values(DB.users).forEach(u=>u.reg=u.reg.filter(x=>x!==c));delete DB.wait[c];return commit()}
+if(a==="export"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:"application/json"}));l.download="portal-backup.json";l.click();return}
+if(a==="import")return $("#imp").click();
+if(a==="add"){const code=v("n_code").toUpperCase(),s=+v("n_s"),d=+v("n_d");
+if(!code||!v("n_name"))return toast("Course code and name are needed.");if(C(code))return toast("That code already exists.");
+try{DB.courses.push(new Course({code:code,name:v("n_name"),cr:+v("n_cr")||3,days:v("n_days").split(","),s:s,e:s+d,seats:+v("n_seats")||30,filled:0,pre:v("n_pre").toUpperCase(),ins:v("n_ins")||"TBA",room:v("n_room")||"TBA"}))}catch(x){return toast(x.message)}
+toast("Course added.");return commit()}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){UI.q=e.target.value;const p=e.target.selectionStart;render();const q=$("#q");q.focus();q.setSelectionRange(p,p)}});
+document.addEventListener("change",e=>{if(e.target.id==="sort"){UI.sort=e.target.value;render()}
+if(e.target.id==="imp"&&CUR&&U().role==="admin"){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.users||!Array.isArray(d.courses)||!d.users.ADMIN)throw 0;d.courses=toCourses(d.courses);DB=d;save();CUR=null;render();toast("Backup restored. Please sign in again.")}catch(x){toast("That file is not a valid backup.")}};r.readAsText(f)}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=$("[data-a=login]")||$("[data-a=signup]");if(a&&e.target.tagName==="INPUT"&&!CUR)a.click()}});
+render();
+
+</script>
+</body>
+</html>
